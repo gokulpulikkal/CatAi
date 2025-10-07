@@ -9,27 +9,6 @@ import Foundation
 import SwiftUI
 import Combine
 
-enum CatAnimationState {
-    case sleeping
-    case excited
-
-    var frameCount: Int {
-        switch self {
-        case .sleeping: return 4
-        case .excited: return 8
-        }
-    }
-
-    var framePrefix: String {
-        switch self {
-        case .sleeping: return "frame_\(frame)_sleep"
-        case .excited: return "F\(frame)"
-        }
-    }
-
-    private var frame: String { "" }
-}
-
 struct MenuBarIconView: View {
     var sizePassthrough: PassthroughSubject<CGSize, Never>
     @Binding var animationState: CatAnimationState
