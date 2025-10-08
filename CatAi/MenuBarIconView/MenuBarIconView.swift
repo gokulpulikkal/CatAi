@@ -13,6 +13,7 @@ struct MenuBarIconView: View {
     var sizePassthrough: PassthroughSubject<CGSize, Never>
     @Binding var animationState: CatAnimationState
     @State private var currentFrame = 0
+    @State private var menuShown = false
 
     let fps = 3.0
 
@@ -36,6 +37,12 @@ struct MenuBarIconView: View {
             }
         }
         .fixedSize()
+        .onTapGesture {
+            menuShown.toggle()
+        }
+        .popover(isPresented: $menuShown) {
+            PopoverView()
+        }
     }
 
     private func loadFrame(_ frame: Int) -> NSImage? {
