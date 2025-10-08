@@ -12,7 +12,7 @@ struct CatAiApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HomeView()
         }
     }
 }
