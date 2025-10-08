@@ -13,6 +13,8 @@ extension HomeView {
 
     @Observable
     class HomeViewModel {
+        let statusManager = StatusItemManager()
+
         private var pasteboardChangeCount: Int
         private var timer: Timer?
 
@@ -44,6 +46,7 @@ extension HomeView {
 
                 if let pastedText = NSPasteboard.general.string(forType: .string) {
                     print("Pasted text: \(pastedText)")
+                    statusManager.triggerExcitement(duration: 5)
                 }
             }
         }

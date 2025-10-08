@@ -46,11 +46,11 @@ final class StatusItemManager {
         }
     }
 
-    func triggerExcitement() {
+    func triggerExcitement(duration: TimeInterval = 60) {
         excitementTimer?.invalidate()
         animationState = .excited
 
-        excitementTimer = Timer.scheduledTimer(withTimeInterval: 60, repeats: false) { [weak self] _ in
+        excitementTimer = Timer.scheduledTimer(withTimeInterval: duration, repeats: false) { [weak self] _ in
             self?.animationState = .sleeping
         }
     }
