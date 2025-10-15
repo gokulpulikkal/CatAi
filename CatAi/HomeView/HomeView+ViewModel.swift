@@ -8,6 +8,7 @@
 import AppKit
 import Foundation
 import Observation
+import Combine
 
 extension HomeView {
 
@@ -17,6 +18,7 @@ extension HomeView {
 
         private var pasteboardChangeCount: Int
         private var timer: Timer?
+        var pastedText: String = ""
 
         init() {
             self.pasteboardChangeCount = NSPasteboard.general.changeCount
@@ -44,8 +46,10 @@ extension HomeView {
             if currentChangeCount != pasteboardChangeCount {
                 pasteboardChangeCount = currentChangeCount
 
-                if let pastedText = NSPasteboard.general.string(forType: .string) {
-                    print("Pasted text: \(pastedText)")
+                if let newPastedText = NSPasteboard.general.string(forType: .string) {
+                    self.pastedText = newPastedText
+                    PasteboardStore.shared.updatePastedText(newPastedText)
+                    print("Pasted text: \(newPastedText)")
                     statusManager.triggerExcitement(duration: 5)
                 }
             }
