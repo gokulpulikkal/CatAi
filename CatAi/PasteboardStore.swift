@@ -6,7 +6,7 @@
 //
 
 import Combine
-import Foundation
+import AppKit
 
 final class PasteboardStore {
     static let shared = PasteboardStore()
@@ -14,7 +14,40 @@ final class PasteboardStore {
     let pastedTextPublisher = PassthroughSubject<String, Never>()
     private(set) var currentPastedText: String = ""
 
-    private init() {}
+    private var pasteboardChangeCount: Int
+    private var timer: Timer?
+
+    private init() {
+        self.pasteboardChangeCount = NSPasteboard.general.changeCount
+        startListening()
+    }
+
+    deinit {
+        stopListening()
+    }
+
+    private func startListening() {
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            self?.checkPasteboard()
+        }
+    }
+
+    private func stopListening() {
+        timer?.invalidate()
+        timer = nil
+    }
+
+    private func checkPasteboard() {
+        let currentChangeCount = NSPasteboard.general.changeCount
+
+        if currentChangeCount != pasteboardChangeCount {
+            pasteboardChangeCount = currentChangeCount
+
+            if let newPastedText = NSPasteboard.general.string(forType: .string) {
+                updatePastedText(newPastedText)
+            }
+        }
+    }
 
     func updatePastedText(_ text: String) {
         currentPastedText = text
