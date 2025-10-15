@@ -12,10 +12,6 @@ struct PastedContentView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Pasted Content")
-                .font(.headline)
-                .foregroundColor(.secondary)
-
             ScrollView {
                 Text(pastedText.isEmpty ? "No content pasted yet" : pastedText)
                     .font(.body)

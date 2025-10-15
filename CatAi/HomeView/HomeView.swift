@@ -12,11 +12,6 @@ struct HomeView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Button("Look at the menu ⬆️") {
-                viewModel.statusManager.triggerExcitement()
-            }
-            .fixedSize()
-
             PastedContentView(pastedText: viewModel.pastedText)
                 .frame(width: 400)
         }
