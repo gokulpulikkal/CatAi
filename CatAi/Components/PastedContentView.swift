@@ -21,7 +21,7 @@ struct PastedContentView: View {
                     .background(Color.secondary.opacity(0.1))
                     .cornerRadius(8)
             }
-            .frame(maxHeight: 200)
+            .frame(maxWidth: 400, maxHeight: 600)
         }
     }
 }

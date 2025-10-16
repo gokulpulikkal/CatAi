@@ -11,6 +11,7 @@ import Combine
 
 extension HomeView {
 
+    @MainActor
     @Observable
     class HomeViewModel {
         let statusManager = StatusItemManager()

@@ -6,13 +6,36 @@
 //
 
 import SwiftUI
+import Combine
 
 @main
 struct CatAiApp: App {
+    @State private var isExcited = false
+    @State private var cancellable: AnyCancellable?
 
     var body: some Scene {
-        WindowGroup {
-            HomeView()
+//        WindowGroup {
+//            HomeView()
+//        }
+
+        MenuBarExtra {
+            PopoverView()
+        } label: {
+            Image(systemName: isExcited ? "cat.fill" : "cat")
+                .onAppear {
+                    subscribeToClipboard()
+                }
+        }
+        .menuBarExtraStyle(.window)
+    }
+
+    private func subscribeToClipboard() {
+        cancellable = PasteboardStore.shared.pastedTextPublisher.sink { _ in
+            isExcited = true
+
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                isExcited = false
+            }
         }
     }
 }
