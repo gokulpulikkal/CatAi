@@ -11,10 +11,18 @@ struct PastedContentView: View {
     let pastedText: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .center, spacing: 12) {
+            if !pastedText.isEmpty {
+                TextModifierBar(
+                    onProofread: handleProofread,
+                    onRewrite: handleRewrite
+                )
+            }
+
             ScrollView {
                 Text(pastedText.isEmpty ? "No content pasted yet" : pastedText)
                     .font(.body)
+                    .multilineTextAlignment(.leading)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding()
@@ -23,5 +31,13 @@ struct PastedContentView: View {
             }
             .frame(maxWidth: 400, maxHeight: 600)
         }
+    }
+
+    private func handleProofread() {
+        print("Proofread tapped")
+    }
+
+    private func handleRewrite() {
+        print("Rewrite tapped")
     }
 }
