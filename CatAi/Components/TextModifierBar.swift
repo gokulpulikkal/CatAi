@@ -8,7 +8,7 @@
 import FoundationModels
 import SwiftUI
 
-struct ModelAwareTextModifierBar: View {
+struct TextModifierBar: View {
     let pastedText: String
     let onProofread: () -> Void
     let onRewrite: () -> Void
@@ -55,7 +55,7 @@ struct ModelAwareTextModifierBar: View {
 
 #Preview("Model Available") {
     VStack(spacing: 20) {
-        ModelAwareTextModifierBar(
+        TextModifierBar(
             pastedText: "Sample text for proofreading",
             onProofread: { print("Proofread") },
             onRewrite: { print("Rewrite") }

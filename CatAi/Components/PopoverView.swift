@@ -9,7 +9,7 @@ import SwiftUI
 import Combine
 import FoundationModels
 
-struct EnhancedPopoverView: View {
+struct PopoverView: View {
     @State private var pastedText: String = PasteboardStore.shared.currentPastedText
     @State private var cancellable: AnyCancellable?
     @State private var checker = ModelAvailabilityChecker()
@@ -19,7 +19,7 @@ struct EnhancedPopoverView: View {
             // Show model status if not available
             if case .available = checker.availability {
                 // Model is available, show normal content
-                ModelAwarePastedContentView(pastedText: pastedText)
+                PastedContentView(pastedText: pastedText)
                     .frame(minWidth: 300)
             } else {
                 // Model is not available, show status and limited functionality
@@ -63,6 +63,6 @@ struct EnhancedPopoverView: View {
 }
 
 #Preview {
-    EnhancedPopoverView()
+    PopoverView()
         .frame(width: 400, height: 500)
 }

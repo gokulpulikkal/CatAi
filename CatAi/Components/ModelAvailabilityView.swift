@@ -29,7 +29,7 @@ struct ModelAvailabilityView: View {
         Group {
             switch checker.availability {
             case .available:
-                EnhancedPopoverView()
+                PopoverView()
                 
             case .unavailable(.deviceNotEligible):
                 DeviceNotEligibleView()

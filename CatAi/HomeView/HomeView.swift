@@ -12,7 +12,7 @@ struct HomeView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            ModelAwarePastedContentView(pastedText: viewModel.pastedText)
+            PastedContentView(pastedText: viewModel.pastedText)
                 .frame(width: 400)
         }
         .padding()

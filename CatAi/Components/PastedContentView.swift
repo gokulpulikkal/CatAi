@@ -8,7 +8,7 @@
 import SwiftUI
 import FoundationModels
 
-struct ModelAwarePastedContentView: View {
+struct PastedContentView: View {
     let pastedText: String
     @State private var isProcessing = false
     @State private var processedText: String?
@@ -16,7 +16,7 @@ struct ModelAwarePastedContentView: View {
     var body: some View {
         VStack(alignment: .center, spacing: 12) {
             if !pastedText.isEmpty {
-                ModelAwareTextModifierBar(
+                TextModifierBar(
                     pastedText: pastedText,
                     onProofread: handleProofread,
                     onRewrite: handleRewrite
@@ -134,8 +134,8 @@ struct ModelAwarePastedContentView: View {
 }
 
 #Preview {
-    ModelAwarePastedContentView(pastedText: """
-        This is a sample text with somee erors and could be improved. 
+    PastedContentView(pastedText: """
+        This is a sample text with somee erors and could be improved.
         It has grammatical mistakes and could benfit from some proofreading.
         """)
         .frame(width: 450, height: 600)
