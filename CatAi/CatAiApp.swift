@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Combine
+import FoundationModels
 
 @main
 struct CatAiApp: App {
@@ -19,7 +20,7 @@ struct CatAiApp: App {
 //        }
 
         MenuBarExtra {
-            PopoverView()
+            ModelAvailabilityView()
         } label: {
             Image(systemName: isExcited ? "cat.fill" : "cat")
                 .onAppear {

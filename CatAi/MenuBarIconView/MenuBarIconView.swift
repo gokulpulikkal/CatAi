@@ -41,7 +41,7 @@ struct MenuBarIconView: View {
             menuShown.toggle()
         }
         .popover(isPresented: $menuShown) {
-            PopoverView()
+//            PopoverView()
         }
     }
 
