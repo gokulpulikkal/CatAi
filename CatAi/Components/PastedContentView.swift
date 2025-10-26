@@ -5,11 +5,11 @@
 //  Created on 10/16/25.
 //
 
-import SwiftUI
 import FoundationModels
+import SwiftUI
 
 struct PastedContentView: View {
-    let pastedText: String
+    @Binding var pastedText: String
     @State private var isProcessing = false
     @State private var processedText: String?
     @State private var currentDisplayText: String?
@@ -28,9 +28,9 @@ struct PastedContentView: View {
                 TextModifierBar(
                     pastedText: pastedText,
                     onProofread: handleProofread,
-                    onRewrite: handleRewrite
+                    onRewrite: handleRewrite,
+                    onClear: handleClear
                 )
-                .disabled(showingProcessed)
             }
 
             ScrollView {
@@ -45,12 +45,12 @@ struct PastedContentView: View {
                             .padding()
                             .background(showingProcessed ? Color.blue.opacity(0.05) : Color.secondary.opacity(0.1))
                             .overlay(
-                                showingProcessed ? 
-                                RoundedRectangle(cornerRadius: 8)
+                                showingProcessed ?
+                                    RoundedRectangle(cornerRadius: 8)
                                     .stroke(Color.blue.opacity(0.3), lineWidth: 1) : nil
                             )
                             .cornerRadius(8)
-                            .opacity(isProcessing ? 0.01: 1)
+                            .opacity(isProcessing ? 0.01 : 1)
                         
                         // Shimmer overlay during processing
                         if isProcessing {
@@ -98,7 +98,16 @@ struct PastedContentView: View {
             await performAITask(type: .rewrite)
         }
     }
-    
+
+    private func handleClear() {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            pastedText = ""
+            processedText = nil
+            showingProcessed = false
+            isProcessing = false
+        }
+    }
+
     private enum AITaskType {
         case proofread
         case rewrite
@@ -154,9 +163,17 @@ struct PastedContentView: View {
 }
 
 #Preview {
-    PastedContentView(pastedText: """
+    struct PreviewWrapper: View {
+        @State private var sampleText = """
         This is a sample text with somee erors and could be improved.
         It has grammatical mistakes and could benfit from some proofreading.
-        """)
-        .frame(width: 450, height: 600)
+        """
+
+        var body: some View {
+            PastedContentView(pastedText: $sampleText)
+                .frame(width: 450, height: 600)
+        }
+    }
+
+    return PreviewWrapper()
 }

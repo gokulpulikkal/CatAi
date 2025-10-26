@@ -12,6 +12,7 @@ struct TextModifierBar: View {
     let pastedText: String
     let onProofread: () -> Void
     let onRewrite: () -> Void
+    let onClear: () -> Void
 
     var body: some View {
         VStack(spacing: 8) {
@@ -46,6 +47,21 @@ struct TextModifierBar: View {
                     .frame(width: 70)
                 }
                 .buttonStyle(.automatic)
+
+                Button(action: {
+                    onClear()
+                }) {
+                    VStack(spacing: 4) {
+                        Image(systemName: "trash")
+                            .font(.system(size: 16))
+                            .foregroundColor(.red)
+                        Text("Clear")
+                            .font(.caption2)
+                            .foregroundColor(.red)
+                    }
+                    .frame(width: 70)
+                }
+                .buttonStyle(.automatic)
             }
             .padding(12)
             .cornerRadius(12)
@@ -58,7 +74,8 @@ struct TextModifierBar: View {
         TextModifierBar(
             pastedText: "Sample text for proofreading",
             onProofread: { print("Proofread") },
-            onRewrite: { print("Rewrite") }
+            onRewrite: { print("Rewrite") },
+            onClear: { print("Clear") }
         )
     }
     .padding()

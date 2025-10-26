@@ -16,7 +16,7 @@ struct PopoverView: View {
     var body: some View {
         VStack(spacing: 16) {
             // Model is available, show normal content
-            PastedContentView(pastedText: pastedText)
+            PastedContentView(pastedText: $pastedText)
                 .frame(minWidth: 300)
         }
         .padding()
