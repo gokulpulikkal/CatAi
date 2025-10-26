@@ -34,7 +34,6 @@ struct TextModifierBar: View {
 
                 Button(action: {
                     onRewrite()
-
                 }) {
                     VStack(spacing: 4) {
                         Image(systemName: "arrow.clockwise")
@@ -72,7 +71,7 @@ struct TextModifierBar: View {
 #Preview("Model Available") {
     VStack(spacing: 20) {
         TextModifierBar(
-            pastedText: "Sample text for proofreading",
+            pastedText: "Som veri wrang test her",
             onProofread: { print("Proofread") },
             onRewrite: { print("Rewrite") },
             onClear: { print("Clear") }
