@@ -16,6 +16,7 @@ final class PasteboardStore {
 
     private var pasteboardChangeCount: Int
     private var timer: Timer?
+    private var isInternalCopy = false
 
     private init() {
         self.pasteboardChangeCount = NSPasteboard.general.changeCount
@@ -43,6 +44,12 @@ final class PasteboardStore {
         if currentChangeCount != pasteboardChangeCount {
             pasteboardChangeCount = currentChangeCount
 
+            // Skip if this was an internal copy from the app
+            if isInternalCopy {
+                isInternalCopy = false
+                return
+            }
+
             if let newPastedText = NSPasteboard.general.string(forType: .string) {
                 updatePastedText(newPastedText)
             }
@@ -52,5 +59,11 @@ final class PasteboardStore {
     func updatePastedText(_ text: String) {
         currentPastedText = text
         pastedTextPublisher.send(text)
+    }
+
+    func copyToClipboard(_ text: String) {
+        isInternalCopy = true
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
     }
 }

@@ -71,8 +71,7 @@ struct PastedContentView: View {
                             
                             Button("Copy") {
                                 if let processedText = processedText {
-                                    NSPasteboard.general.clearContents()
-                                    NSPasteboard.general.setString(processedText, forType: .string)
+                                    PasteboardStore.shared.copyToClipboard(processedText)
                                 }
                             }
                             .buttonStyle(.borderedProminent)
