@@ -27,58 +27,19 @@ struct PastedContentView: View {
             if !pastedText.isEmpty {
                 if showingProcessed {
                     // Show Revert, Copy, and Clear buttons when processed text is available
-                    HStack(spacing: 12) {
-                        Button(action: {
+                    ProcessedTextActionBar(
+                        onRevert: {
                             withAnimation(.easeInOut(duration: 0.3)) {
                                 showingProcessed = false
                             }
-                        }) {
-                            VStack(spacing: 4) {
-                                Image(systemName: "arrow.uturn.backward")
-                                    .font(.system(size: 16))
-                                    .foregroundColor(.primary)
-                                Text("Revert")
-                                    .font(.caption2)
-                                    .foregroundColor(.primary)
-                            }
-                            .frame(width: 70)
-                        }
-                        .buttonStyle(.automatic)
-
-                        Button(action: {
+                        },
+                        onCopy: {
                             if let processedText = processedText {
                                 PasteboardStore.shared.copyToClipboard(processedText)
                             }
-                        }) {
-                            VStack(spacing: 4) {
-                                Image(systemName: "doc.on.doc")
-                                    .font(.system(size: 16))
-                                    .foregroundColor(.primary)
-                                Text("Copy")
-                                    .font(.caption2)
-                                    .foregroundColor(.primary)
-                            }
-                            .frame(width: 70)
-                        }
-                        .buttonStyle(.automatic)
-
-                        Button(action: {
-                            handleClear()
-                        }) {
-                            VStack(spacing: 4) {
-                                Image(systemName: "trash")
-                                    .font(.system(size: 16))
-                                    .foregroundColor(.red)
-                                Text("Clear")
-                                    .font(.caption2)
-                                    .foregroundColor(.red)
-                            }
-                            .frame(width: 70)
-                        }
-                        .buttonStyle(.automatic)
-                    }
-                    .padding(12)
-                    .cornerRadius(12)
+                        },
+                        onClear: handleClear
+                    )
                 } else {
                     // Show Proofread, Rewrite, and Clear buttons when showing original text
                     TextModifierBar(
