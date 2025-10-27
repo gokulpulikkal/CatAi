@@ -80,6 +80,10 @@ struct PastedContentView: View {
             }
             .frame(maxWidth: 400, maxHeight: 600)
         }
+        .onChange(of: pastedText) { oldValue, newValue in
+            guard !oldValue.isEmpty, !newValue.isEmpty else { return }
+            setNotProcessedState()
+        }
     }
 
     private func handleProofread() {
@@ -97,10 +101,14 @@ struct PastedContentView: View {
     private func handleClear() {
         withAnimation(.easeInOut(duration: 0.2)) {
             pastedText = ""
-            processedText = nil
-            showingProcessed = false
-            isProcessing = false
+            setNotProcessedState()
         }
+    }
+    
+    private func setNotProcessedState() {
+        processedText = nil
+        showingProcessed = false
+        isProcessing = false
     }
 
     private enum AITaskType {
