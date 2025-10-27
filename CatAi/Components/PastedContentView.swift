@@ -160,8 +160,7 @@ struct PastedContentView: View {
 #Preview {
     struct PreviewWrapper: View {
         @State private var sampleText = """
-        This is a sample text with somee erors and could be improved.
-        It has grammatical mistakes and could benfit from some proofreading.
+        Haouve a wonderfulll dey
         """
 
         var body: some View {

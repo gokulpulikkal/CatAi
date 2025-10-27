@@ -10,7 +10,7 @@ import FoundationModels
 import SwiftUI
 
 struct PopoverView: View {
-    @State private var pastedText: String = PasteboardStore.shared.currentPastedText
+    @State private var pastedText: String = ""
     @State private var cancellable: AnyCancellable?
 
     var body: some View {
@@ -20,14 +20,16 @@ struct PopoverView: View {
                 .frame(minWidth: 300)
         }
         .padding()
-        .onAppear {
-            pastedText = PasteboardStore.shared.currentPastedText
+        .task {
             cancellable = PasteboardStore.shared.pastedTextPublisher.sink { newText in
+                guard !newText.isEmpty else { return }
                 pastedText = newText
             }
         }
-        .onDisappear {
-            cancellable?.cancel()
+        .onChange(of: pastedText) {
+            if pastedText.isEmpty {
+                PasteboardStore.shared.clearStore()
+            }
         }
     }
 }

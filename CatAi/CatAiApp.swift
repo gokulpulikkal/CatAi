@@ -5,35 +5,32 @@
 //  Created by Gokul Pulikkal on 10/2/25.
 //
 
-import SwiftUI
-import Combine
+@unsafe @preconcurrency import Combine
 import FoundationModels
+import SwiftUI
 
 @main
 struct CatAiApp: App {
+    private var pasteboardStore = PasteboardStore.shared
     @State private var isExcited = false
     @State private var cancellable: AnyCancellable?
 
     var body: some Scene {
-//        WindowGroup {
-//            HomeView()
-//        }
-
         MenuBarExtra {
             ModelAvailabilityView()
         } label: {
             Image(systemName: isExcited ? "cat.fill" : "cat")
-                .onAppear {
-                    subscribeToClipboard()
+                .task {
+                    await subscribeToClipboard()
                 }
         }
         .menuBarExtraStyle(.window)
     }
 
-    private func subscribeToClipboard() {
-        cancellable = PasteboardStore.shared.pastedTextPublisher.sink { _ in
+    private func subscribeToClipboard() async {
+        cancellable = pasteboardStore.pastedTextPublisher.sink { text in
+            guard !text.isEmpty else { return }
             isExcited = true
-
             DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
                 isExcited = false
             }

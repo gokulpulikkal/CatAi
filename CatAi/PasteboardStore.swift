@@ -8,11 +8,11 @@
 import Combine
 import AppKit
 
+@MainActor
 final class PasteboardStore {
     static let shared = PasteboardStore()
 
-    let pastedTextPublisher = PassthroughSubject<String, Never>()
-    private(set) var currentPastedText: String = ""
+    let pastedTextPublisher = CurrentValueSubject<String, Never>("")
 
     private var pasteboardChangeCount: Int
     private var timer: Timer?
@@ -23,13 +23,12 @@ final class PasteboardStore {
         startListening()
     }
 
-    deinit {
-        stopListening()
-    }
-
     private func startListening() {
-        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
-            self?.checkPasteboard()
+        Task {
+            repeat {
+                self.checkPasteboard()
+                try? await Task.sleep(for: .seconds(1))
+            } while true
         }
     }
 
@@ -57,8 +56,11 @@ final class PasteboardStore {
     }
 
     func updatePastedText(_ text: String) {
-        currentPastedText = text
         pastedTextPublisher.send(text)
+    }
+    
+    func clearStore() {
+        pastedTextPublisher.send("")
     }
 
     func copyToClipboard(_ text: String) {
