@@ -146,8 +146,8 @@ struct PastedContentView: View {
                 """
             }
             
-            let response = try await session.respond(to: prompt)
-            processedText = response.content
+            let response = try await session.respond(to: prompt, generating: TransformedText.self)
+            processedText = response.content.transformedText
             
             // Animate to show the processed text
             withAnimation(.easeInOut(duration: 0.4)) {
