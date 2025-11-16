@@ -22,68 +22,19 @@ struct TextModifierBar: View {
     var body: some View {
         VStack(spacing: 8) {
             HStack(spacing: 2) {
-                Button(action: {
-                    onProofread()
-                }) {
-                    VStack(spacing: 4) {
-                        Image(systemName: "magnifyingglass")
-                            .font(.system(size: 16))
-                            .foregroundColor(.primary)
-                        Text("Proofread")
-                            .font(.caption2)
-                            .foregroundColor(.primary)
-                    }
-                    .frame(width: 70)
-                }
-                .buttonStyle(.glass)
-
-                Button(action: {
-                    onRewrite()
-                }) {
-                    VStack(spacing: 4) {
-                        Image(systemName: "arrow.clockwise")
-                            .font(.system(size: 16))
-                            .foregroundColor(.primary)
-                        Text("Rewrite")
-                            .font(.caption2)
-                            .foregroundColor(.primary)
-                    }
-                    .frame(width: 70)
-                }
-                .buttonStyle(.glass)
-                
-                Button(action: {
-                    isCustomPromptExpanded.toggle()
-                    if isCustomPromptExpanded && currentPrompt.isEmpty {
-                        currentPrompt = customPromptText
-                    }
-                }) {
-                    VStack(spacing: 4) {
-                        Image(systemName: "square.and.pencil")
-                            .font(.system(size: 16))
-                            .foregroundColor(.primary)
-                        Text("Custom")
-                            .font(.caption2)
-                            .foregroundColor(.primary)
-                    }
-                    .frame(width: 70)
-                }
-                .buttonStyle(.glass)
-
-                Button(action: {
-                    onClear()
-                }) {
-                    VStack(spacing: 4) {
-                        Image(systemName: "trash")
-                            .font(.system(size: 16))
-                            .foregroundColor(.red)
-                        Text("Clear")
-                            .font(.caption2)
-                            .foregroundColor(.red)
-                    }
-                    .frame(width: 70)
-                }
-                .buttonStyle(.glass)
+                ActionButton(action: onProofread, buttonImage: "magnifyingglass", buttonText: "Proofread")
+                ActionButton(action: onRewrite, buttonImage: "arrow.clockwise", buttonText: "Rewrite")
+                ActionButton(
+                    action: {
+                        isCustomPromptExpanded.toggle()
+                        if isCustomPromptExpanded, currentPrompt.isEmpty {
+                            currentPrompt = customPromptText
+                        }
+                    },
+                    buttonImage: "square.and.pencil",
+                    buttonText: "Custom"
+                )
+                ActionButton(action: onClear, buttonImage: "trash", buttonText: "Clear")
             }
             .padding(12)
             .cornerRadius(12)
@@ -99,12 +50,10 @@ struct TextModifierBar: View {
                         onCustom(currentPrompt)
                         isCustomPromptExpanded = false
                     }) {
-                        Image(systemName: "paperplane.fill")
+                        Image(systemName: "arrow.forward.circle")
                             .font(.system(size: 16))
-                            .foregroundColor(.white)
-                            .frame(width: 36, height: 36)
-                            .background(currentPrompt.isEmpty ? Color.gray : Color.blue)
-                            .cornerRadius(8)
+                            .foregroundStyle(.primary)
+                            .frame(width: 15, height: 15)
                     }
                     .disabled(currentPrompt.isEmpty)
                 }
