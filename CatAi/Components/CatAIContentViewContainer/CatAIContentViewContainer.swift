@@ -1,5 +1,5 @@
 //
-//  EnhancedPopoverView.swift
+//  CatAIContentViewContainer.swift
 //  CatAi
 //
 //  Created on 10/16/25.
@@ -9,14 +9,14 @@ import Combine
 import FoundationModels
 import SwiftUI
 
-struct PopoverView: View {
+struct CatAIContentViewContainer: View {
     @State private var pastedText: String = ""
     @State private var cancellable: AnyCancellable?
 
     var body: some View {
         VStack(spacing: 16) {
             // Model is available, show normal content
-            PastedContentView(pastedText: $pastedText)
+            CatAIContentView(pastedText: $pastedText)
                 .frame(minWidth: 300)
         }
         .padding()
@@ -35,6 +35,6 @@ struct PopoverView: View {
 }
 
 #Preview {
-    PopoverView()
+    CatAIContentViewContainer()
         .frame(width: 400, height: 500)
 }

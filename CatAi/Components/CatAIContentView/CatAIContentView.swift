@@ -1,5 +1,5 @@
 //
-//  ModelAwarePastedContentView.swift
+//  CatAIContentView.swift
 //  CatAi
 //
 //  Created on 10/16/25.
@@ -8,20 +8,20 @@
 import FoundationModels
 import SwiftUI
 
-struct PastedContentView: View {
+struct CatAIContentView: View {
     @Binding var pastedText: String
     @State private var isProcessing = false
     @State private var processedText: String?
     @State private var currentDisplayText: String?
     @State private var showingProcessed = false
-    
+
     private var displayText: String {
         if showingProcessed, let processedText = processedText {
             return processedText
         }
         return pastedText
     }
-    
+
     var body: some View {
         VStack(alignment: .center, spacing: 12) {
             if !pastedText.isEmpty {
@@ -104,7 +104,7 @@ struct PastedContentView: View {
             setNotProcessedState()
         }
     }
-    
+
     private func setNotProcessedState() {
         processedText = nil
         showingProcessed = false
@@ -115,14 +115,14 @@ struct PastedContentView: View {
         case proofread
         case rewrite
     }
-    
+
     @MainActor
     private func performAITask(type: AITaskType) async {
         guard !pastedText.isEmpty else { return }
-        
+
         isProcessing = true
         processedText = nil
-        
+
         do {
             let instructions = """
             Your job is to proofread or rewrite text for the user.
@@ -131,7 +131,7 @@ struct PastedContentView: View {
             """
 
             let session = LanguageModelSession(instructions: instructions)
-            
+
             let prompt: String
             switch type {
             case .proofread:
@@ -145,22 +145,22 @@ struct PastedContentView: View {
                 \(pastedText)
                 """
             }
-            
+
             let response = try await session.respond(to: prompt, generating: TransformedText.self)
             processedText = response.content.transformedText
-            
+
             // Animate to show the processed text
             withAnimation(.easeInOut(duration: 0.4)) {
                 showingProcessed = true
             }
-            
+
         } catch {
             processedText = "Error: \(error.localizedDescription)"
             withAnimation(.easeInOut(duration: 0.4)) {
                 showingProcessed = true
             }
         }
-        
+
         isProcessing = false
     }
 }
@@ -172,7 +172,7 @@ struct PastedContentView: View {
         """
 
         var body: some View {
-            PastedContentView(pastedText: $sampleText)
+            CatAIContentView(pastedText: $sampleText)
                 .frame(width: 450, height: 600)
         }
     }
