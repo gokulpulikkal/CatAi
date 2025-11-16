@@ -17,7 +17,7 @@ struct CatAIContentViewContainer: View {
         VStack(spacing: 16) {
             // Model is available, show normal content
             CatAIContentView(pastedText: $pastedText)
-                .frame(minWidth: 300)
+                .frame(minWidth: 400)
         }
         .padding()
         .task {

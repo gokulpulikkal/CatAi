@@ -46,6 +46,7 @@ struct CatAIContentView: View {
                         pastedText: pastedText,
                         onProofread: handleProofread,
                         onRewrite: handleRewrite,
+                        onCustom: handleCustom,
                         onClear: handleClear
                     )
                 }
@@ -78,7 +79,7 @@ struct CatAIContentView: View {
                     }
                 }
             }
-            .frame(maxWidth: 400, maxHeight: 600)
+            .frame(maxHeight: 600)
         }
         .onChange(of: pastedText) { oldValue, newValue in
             guard !oldValue.isEmpty, !newValue.isEmpty else { return }
@@ -98,6 +99,12 @@ struct CatAIContentView: View {
         }
     }
 
+    private func handleCustom(prompt: String) {
+        Task {
+            await performAITask(type: .custom(prompt: prompt))
+        }
+    }
+
     private func handleClear() {
         withAnimation(.easeInOut(duration: 0.2)) {
             pastedText = ""
@@ -114,6 +121,7 @@ struct CatAIContentView: View {
     private enum AITaskType {
         case proofread
         case rewrite
+        case custom(prompt: String)
     }
 
     @MainActor
@@ -142,6 +150,13 @@ struct CatAIContentView: View {
             case .rewrite:
                 prompt = """
                 Text to rewrite:
+                \(pastedText)
+                """
+            case .custom(let customPrompt):
+                prompt = """
+                \(customPrompt)
+
+                Text:
                 \(pastedText)
                 """
             }
