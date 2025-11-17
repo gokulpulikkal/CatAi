@@ -24,66 +24,55 @@ struct CatAIContentView: View {
 
     var body: some View {
         VStack(alignment: .center, spacing: 12) {
-            if !pastedText.isEmpty {
-                if showingProcessed {
-                    // Show Revert, Copy, and Clear buttons when processed text is available
-                    ProcessedTextActionBar(
-                        onRevert: {
-                            withAnimation(.easeInOut(duration: 0.3)) {
-                                showingProcessed = false
-                            }
-                        },
-                        onCopy: {
-                            if let processedText = processedText {
-                                PasteboardStore.shared.copyToClipboard(processedText)
-                            }
-                        },
-                        onClear: handleClear
-                    )
-                } else {
-                    // Show Proofread, Rewrite, and Clear buttons when showing original text
-                    TextModifierBar(
-                        pastedText: pastedText,
-                        onProofread: handleProofread,
-                        onRewrite: handleRewrite,
-                        onCustom: handleCustom,
-                        onClear: handleClear
-                    )
-                }
-            }
-
-            ScrollView {
-                VStack(alignment: .leading, spacing: 8) {
-                    // Main text display with shimmer overlay
-                    ZStack {
-                        Text(pastedText.isEmpty ? "No content pasted yet" : displayText)
+            if pastedText.isEmpty {
+                NoContentsView()
+            } else {
+                VStack {
+                    actionButtonsStack
+                    ScrollView {
+                        Text(displayText)
                             .font(.body)
                             .multilineTextAlignment(.leading)
-                            .textSelection(.enabled)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .frame(width: 350, alignment: .topLeading)
                             .padding()
-                            .background(showingProcessed ? Color.blue.opacity(0.05) : Color.secondary.opacity(0.1))
-                            .overlay(
-                                showingProcessed ?
-                                    RoundedRectangle(cornerRadius: 8)
-                                    .stroke(Color.blue.opacity(0.3), lineWidth: 1) : nil
-                            )
-                            .cornerRadius(8)
-                            .opacity(isProcessing ? 0.01 : 1)
-
-                        // Shimmer overlay during processing
-                        if isProcessing {
-                            ShimmerView()
-                                .cornerRadius(8)
-                        }
+                            .glassEffect(in: .rect(cornerRadius: 16))
                     }
+                    .redacted(reason: isProcessing ? .placeholder : [])
                 }
             }
-            .frame(maxHeight: 600)
         }
         .onChange(of: pastedText) { oldValue, newValue in
             guard !oldValue.isEmpty, !newValue.isEmpty else { return }
             setNotProcessedState()
+        }
+    }
+
+    @ViewBuilder
+    private var actionButtonsStack: some View {
+        if showingProcessed {
+            // Show Revert, Copy, and Clear buttons when processed text is available
+            ProcessedTextActionBar(
+                onRevert: {
+                    withAnimation(.easeInOut(duration: 0.3)) {
+                        showingProcessed = false
+                    }
+                },
+                onCopy: {
+                    if let processedText = processedText {
+                        PasteboardStore.shared.copyToClipboard(processedText)
+                    }
+                },
+                onClear: handleClear
+            )
+        } else {
+            // Show Proofread, Rewrite, and Clear buttons when showing original text
+            TextModifierBar(
+                pastedText: pastedText,
+                onProofread: handleProofread,
+                onRewrite: handleRewrite,
+                onCustom: handleCustom,
+                onClear: handleClear
+            )
         }
     }
 
@@ -188,7 +177,6 @@ struct CatAIContentView: View {
 
         var body: some View {
             CatAIContentView(pastedText: $sampleText)
-                .frame(width: 450, height: 600)
         }
     }
 
