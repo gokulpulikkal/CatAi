@@ -11,6 +11,14 @@ struct ActionButton: View {
     let action: () -> Void
     let buttonImage: String
     let buttonText: String
+    let tintColor: Color
+    
+    init(action: @escaping () -> Void, buttonImage: String, buttonText: String, tintColor: Color = .gray) {
+        self.action = action
+        self.buttonImage = buttonImage
+        self.buttonText = buttonText
+        self.tintColor = tintColor
+    }
 
     var body: some View {
         Button(action: action) {
@@ -25,9 +33,16 @@ struct ActionButton: View {
             .frame(width: 70, height: 40)
         }
         .buttonStyle(.glass)
+        .tint(tintColor.opacity(0.16))
     }
 }
 
 #Preview {
-    ActionButton(action: {}, buttonImage: "magnifyingglass", buttonText: "Proofread")
+    VStack {
+        ActionButton(action: {}, buttonImage: "magnifyingglass", buttonText: "Proofread")
+            .padding()
+        
+        ActionButton(action: {}, buttonImage: "magnifyingglass", buttonText: "Proofread", tintColor: .red)
+            .padding()
+    }
 }

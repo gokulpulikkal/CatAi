@@ -21,7 +21,7 @@ struct TextModifierBar: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            HStack(spacing: 2) {
+            HStack(spacing: 12) {
                 ActionButton(action: onProofread, buttonImage: "magnifyingglass", buttonText: "Proofread")
                 ActionButton(action: onRewrite, buttonImage: "arrow.clockwise", buttonText: "Rewrite")
                 ActionButton(
@@ -31,10 +31,10 @@ struct TextModifierBar: View {
                             currentPrompt = customPromptText
                         }
                     },
-                    buttonImage: "square.and.pencil",
+                    buttonImage: "wand.and.sparkles.inverse",
                     buttonText: "Custom"
                 )
-                ActionButton(action: onClear, buttonImage: "trash", buttonText: "Clear")
+                ActionButton(action: onClear, buttonImage: "trash", buttonText: "Clear", tintColor: .red)
             }
             .padding(12)
             .cornerRadius(12)
