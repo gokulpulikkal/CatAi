@@ -36,8 +36,8 @@ struct CatAIContentView: View {
                             .frame(width: 350, alignment: .topLeading)
                             .padding()
                             .glassEffect(in: .rect(cornerRadius: 16))
+                            .shimmer(isLoading: isProcessing)
                     }
-                    .redacted(reason: isProcessing ? .placeholder : [])
                 }
             }
         }
