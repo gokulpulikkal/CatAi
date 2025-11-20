@@ -16,7 +16,6 @@ struct TextModifierBar: View {
     let onClear: () -> Void
 
     @State private var isCustomPromptExpanded = false
-    @AppStorage("customPromptText") private var customPromptText = ""
     @State private var currentPrompt = ""
 
     var body: some View {
@@ -27,9 +26,6 @@ struct TextModifierBar: View {
                 ActionButton(
                     action: {
                         isCustomPromptExpanded.toggle()
-                        if isCustomPromptExpanded, currentPrompt.isEmpty {
-                            currentPrompt = customPromptText
-                        }
                     },
                     buttonImage: "wand.and.sparkles.inverse",
                     buttonText: "Custom"
@@ -40,7 +36,6 @@ struct TextModifierBar: View {
             if isCustomPromptExpanded {
                 CustomPromptView(text: $currentPrompt) {
                     guard !currentPrompt.isEmpty else { return }
-                    customPromptText = currentPrompt
                     onCustom(currentPrompt)
                     isCustomPromptExpanded = false
                 }

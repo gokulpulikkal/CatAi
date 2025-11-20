@@ -29,6 +29,7 @@ struct CatAIContentView: View {
             } else {
                 VStack {
                     actionButtonsStack
+                        .frame(width: 385)
                     ScrollView {
                         Text(displayText)
                             .font(.body)
