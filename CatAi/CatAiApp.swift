@@ -18,6 +18,17 @@ struct CatAiApp: App {
     var body: some Scene {
         MenuBarExtra {
             ModelAvailabilityView()
+                .overlay(alignment: .topTrailing) {
+                    Button(
+                        "Quit",
+                        systemImage: "xmark.circle.fill"
+                    ) {
+                        NSApp.terminate(nil)
+                    }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.glass)
+                    .padding(6)
+                }
         } label: {
             Image(systemName: isExcited ? "cat.fill" : "cat")
                 .task {
