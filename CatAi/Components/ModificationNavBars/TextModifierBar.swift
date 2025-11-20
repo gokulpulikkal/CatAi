@@ -37,29 +37,15 @@ struct TextModifierBar: View {
                 ActionButton(action: onClear, buttonImage: "trash", buttonText: "Clear", tintColor: .red)
             }
             .padding(12)
-            .cornerRadius(12)
             if isCustomPromptExpanded {
-                HStack(spacing: 8) {
-                    TextField("Enter custom prompt...", text: $currentPrompt)
-                        .textFieldStyle(.roundedBorder)
-                        .font(.body)
-
-                    Button(action: {
-                        guard !currentPrompt.isEmpty else { return }
-                        customPromptText = currentPrompt
-                        onCustom(currentPrompt)
-                        isCustomPromptExpanded = false
-                    }) {
-                        Image(systemName: "arrow.forward.circle")
-                            .font(.system(size: 16))
-                            .foregroundStyle(.primary)
-                            .frame(width: 15, height: 15)
-                    }
-                    .disabled(currentPrompt.isEmpty)
+                CustomPromptView(text: $currentPrompt) {
+                    guard !currentPrompt.isEmpty else { return }
+                    customPromptText = currentPrompt
+                    onCustom(currentPrompt)
+                    isCustomPromptExpanded = false
                 }
-                .padding(.horizontal, 12)
                 .padding(.bottom, 12)
-                .transition(.move(edge: .top).combined(with: .opacity))
+                .transition(.move(edge: .leading).combined(with: .opacity))
             }
         }
         .animation(.easeInOut(duration: 0.2), value: isCustomPromptExpanded)
@@ -77,4 +63,5 @@ struct TextModifierBar: View {
         )
     }
     .padding()
+    .frame(width: 800, height: 300)
 }
