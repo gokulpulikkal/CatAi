@@ -50,7 +50,6 @@ struct CustomPromptView: View {
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
                         .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 16))
-                        .tint(gradient.opacity(0.19))
                         .onSubmit {
                             if !text.isEmpty {
                                 onSubmit()
