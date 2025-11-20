@@ -33,7 +33,7 @@ struct CatAIContentView: View {
                         Text(displayText)
                             .font(.body)
                             .multilineTextAlignment(.leading)
-                            .frame(width: 350, alignment: .topLeading)
+                            .frame(width: 385, alignment: .topLeading)
                             .padding()
                             .glassEffect(in: .rect(cornerRadius: 16))
                             .shimmer(isLoading: isProcessing)
