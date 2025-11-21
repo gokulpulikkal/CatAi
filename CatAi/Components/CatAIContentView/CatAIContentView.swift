@@ -96,10 +96,8 @@ struct CatAIContentView: View {
     }
 
     private func handleClear() {
-        withAnimation(.easeInOut(duration: 0.2)) {
-            pastedText = ""
-            setNotProcessedState()
-        }
+        pastedText = ""
+        setNotProcessedState()
     }
 
     private func setNotProcessedState() {
