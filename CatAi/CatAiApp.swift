@@ -30,7 +30,7 @@ struct CatAiApp: App {
                     .padding(6)
                 }
         } label: {
-            Image(systemName: isExcited ? "cat.fill" : "cat")
+            Image(isExcited ? "ExcitedIcon_1_32x32" :"waitingIcon")
                 .task {
                     await subscribeToClipboard()
                 }
