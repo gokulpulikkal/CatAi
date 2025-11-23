@@ -194,7 +194,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## Contact
 
-Gokul Das - [@gokulpulikkal](https://github.com/gokulpulikkal)
+Gokul - [@gokulpulikkal](https://github.com/gokulpulikkal)
 
 Project Link: [https://github.com/gokulpulikkal/CatAi](https://github.com/gokulpulikkal/CatAi)
 
