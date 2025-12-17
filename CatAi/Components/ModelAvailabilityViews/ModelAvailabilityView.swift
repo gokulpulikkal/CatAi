@@ -12,13 +12,14 @@ import AppKit
 @Observable
 @MainActor
 class ModelAvailabilityChecker {
-    var availability: SystemLanguageModel.Availability {
-        SystemLanguageModel.default.availability
+    var availability: SystemLanguageModel.Availability
+    
+    init() {
+        self.availability = SystemLanguageModel.default.availability
     }
     
     func refresh() {
-        // This will trigger a new evaluation of the availability
-        // The @Observable macro will automatically notify any views that depend on this
+        self.availability = SystemLanguageModel.default.availability
     }
 }
 
@@ -114,7 +115,7 @@ struct AppleIntelligenceDisabledView: View {
             HStack(spacing: 12) {
                 Button(action: {
                     // Open System Preferences/Settings on macOS
-                    NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.general")!)
+                    NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.General")!)
                 }) {
                     HStack {
                         Image(systemName: "gear")
@@ -157,31 +158,35 @@ struct ModelNotReadyView: View {
     var body: some View {
         VStack(spacing: 16) {
             // Animated loading indicator
-            Circle()
-                .trim(from: 0, to: 0.7)
-                .stroke(Color.blue, lineWidth: 3)
-                .frame(width: 32, height: 32)
-                .rotationEffect(Angle(degrees: isAnimating ? 360 : 0))
-                .animation(.linear(duration: 1).repeatForever(autoreverses: false), value: isAnimating)
+            Image(systemName: "brain.filled.head.profile")
+                .foregroundColor(.blue)
+                .font(.system(size: 32))
             
-            Text("Preparing AI Model")
+            Text("Enable Apple Intelligence")
                 .font(.headline)
                 .fontWeight(.semibold)
             
-            Text("The language model is not ready yet. This could be because:")
+            Text("Apple Intelligence is available on your device but needs to be enabled in Settings.")
                 .font(.body)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.secondary)
             
-            VStack(alignment: .leading, spacing: 4) {
-                Text("• The model is downloading")
-                Text("• System resources are currently limited")
-                Text("• Initial setup is in progress")
+            // Download progress information
+            VStack(spacing: 8) {
+                Text("To Enable or check download size or progress:")
+                    .font(.subheadline)
+                    .fontWeight(.medium)
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("1. Open System Settings")
+                    Text("2. Go to Apple Intelligence & Siri")
+                    Text("3. View download progress and storage details")
+                }
+                .font(.caption)
+                .foregroundColor(.secondary)
             }
-            .font(.caption)
-            .foregroundColor(.secondary)
             .padding()
-            .background(Color.gray.opacity(0.1))
+            .background(Color.blue.opacity(0.1))
             .cornerRadius(8)
             
             Text("Please try again in a few moments.")
@@ -189,23 +194,41 @@ struct ModelNotReadyView: View {
                 .foregroundColor(.blue)
                 .padding(.top, 4)
             
-            Button(action: {
-                checker.refresh()
-            }) {
-                HStack {
-                    Image(systemName: "arrow.clockwise")
-                    Text("Check Again")
+            HStack(spacing: 12) {
+                Button(action: {
+                    // Open System Preferences/Settings on macOS
+                    NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.General")!)
+                }) {
+                    HStack {
+                        Image(systemName: "gear")
+                        Text("Open Settings")
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .background(Color.blue)
+                    .foregroundColor(.white)
+                    .cornerRadius(8)
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .background(Color.blue.opacity(0.1))
-                .foregroundColor(.blue)
-                .cornerRadius(8)
+                .buttonStyle(PlainButtonStyle())
+                
+                Button(action: {
+                    checker.refresh()
+                }) {
+                    HStack {
+                        Image(systemName: "arrow.clockwise")
+                        Text("Check Again")
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .background(Color.blue.opacity(0.1))
+                    .foregroundColor(.blue)
+                    .cornerRadius(8)
+                }
+                .buttonStyle(PlainButtonStyle())
             }
-            .buttonStyle(PlainButtonStyle())
         }
         .padding()
-        .frame(minWidth: 300)
+        .frame(minWidth: 320)
         .onAppear {
             isAnimating = true
         }

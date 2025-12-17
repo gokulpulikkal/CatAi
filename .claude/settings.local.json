@@ -3,7 +3,10 @@
     "allow": [
       "Bash(for:*)",
       "Bash(cat:*)",
-      "Bash(done)"
+      "Bash(done)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(git -C /Users/g.pulikkal/Desktop/PersonalProjects/CatAi log --oneline -20)"
     ],
     "deny": [],
     "ask": []
