@@ -15,6 +15,7 @@ struct NoContentsView: View {
                 Text("CatAi")
             }
             .font(.system(size: 15))
+            .foregroundStyle(.primary)
             VStack(spacing: 10) {
                 Image(systemName: "clipboard")
                     .font(.system(size: 20))
@@ -25,7 +26,7 @@ struct NoContentsView: View {
                 Text("No content pasted yet")
                     .font(.system(size: 15))
             }
-            .foregroundStyle(.white.opacity(0.6))
+            .foregroundStyle(.secondary)
             .padding()
             .frame(width: 300)
             .background(background)
@@ -38,7 +39,7 @@ struct NoContentsView: View {
 
         return rectangle
             .stroke(style: StrokeStyle(lineWidth: 2, dash: [5]))
-            .foregroundStyle(.white.opacity(0.09))
+            .foregroundStyle(.quaternary)
             .glassEffect(in: rectangle)
     }
 }

@@ -33,10 +33,11 @@ struct CatAIContentView: View {
                     ScrollView {
                         Text(displayText)
                             .font(.body)
+                            .foregroundStyle(.primary)
                             .multilineTextAlignment(.leading)
                             .frame(width: 385, alignment: .topLeading)
                             .padding()
-                            .glassEffect(in: .rect(cornerRadius: 16))
+                            .background(.regularMaterial, in: .rect(cornerRadius: 16))
                             .shimmer(isLoading: isProcessing)
                     }
                 }

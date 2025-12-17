@@ -17,7 +17,7 @@ struct ProcessedTextActionBar: View {
             HStack(spacing: 12) {
                 ActionButton(action: onRevert, buttonImage: "arrow.uturn.backward", buttonText: "Revert")
                 ActionButton(action: onCopy, buttonImage: "doc.on.doc", buttonText: "Copy")
-                ActionButton(action: onClear, buttonImage: "trash", buttonText: "Clear")
+                ActionButton(action: onClear, buttonImage: "trash", buttonText: "Clear", tintColor: .red)
             }
             .padding(12)
             .cornerRadius(12)

@@ -32,7 +32,7 @@ struct CustomPromptView: View {
                     }) {
                         Image(systemName: "burst")
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.primary)
                             .frame(width: 20, height: 30)
                             .clipShape(RoundedRectangle(cornerRadius: 6))
                     }
@@ -46,7 +46,7 @@ struct CustomPromptView: View {
                     TextField("Describe how to transform the text...", text: $text)
                         .textFieldStyle(.plain)
                         .font(.system(size: 12))
-                        .foregroundStyle(.white.opacity(0.9))
+                        .foregroundStyle(.primary)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
                         .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 16))
@@ -76,7 +76,7 @@ struct CustomPromptView: View {
                 // Examples text
                 Text("Examples: \"make it funnier\", \"simplify\", \"make it more creative\"")
                     .font(.system(size: 12))
-                    .foregroundStyle(.white.opacity(0.5))
+                    .foregroundStyle(.secondary)
             }
             .padding(12)
             .background(
@@ -86,7 +86,7 @@ struct CustomPromptView: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .overlay(
                 RoundedRectangle(cornerRadius: 16)
-                    .stroke(Color.white.opacity(0.1), lineWidth: 1)
+                    .stroke(Color.primary.opacity(0.1), lineWidth: 1)
             )
         
     }
